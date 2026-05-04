@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redes de Influência: Maria Eduarda e o Legado de Dicró</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --container-bg: #ffffff;
+            --text-color: #1e293b;
+            --accent-color: #2563eb;
+            --border-color: #e2e8f0;
+            --true-btn: #22c55e;
+            --false-btn: #ef4444;
+            --error-bg: #fee2e2;
+            --success-bg: #dcfce7;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #game-container {
+            width: 95%;
+            max-width: 850px;
+            background: var(--container-bg);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            border-bottom: 3px solid var(--accent-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+        }
+
+        h1 { font-size: 1.25rem; margin: 0; color: var(--accent-color); text-transform: uppercase; }
+        h2 { font-size: 0.9rem; color: #64748b; margin-top: 5px; font-weight: 500; }
+
+        #progress-bar {
+            height: 10px;
+            background: #f1f5f9;
+            border-radius: 5px;
+            margin: 20px 0;
+            display: none;
+            overflow: hidden;
+        }
+
+        #progress-fill {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .info-box {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .support-text {
+            font-size: 1rem;
+            color: #334155;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 6px solid #94a3b8;
+        }
+
+        .keyword { font-weight: bold; color: var(--accent-color); }
+
+        .proposition {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 25px 0;
+            padding: 20px;
+            background: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .btn-true { background-color: var(--true-btn); color: white; flex: 1; }
+        .btn-false { background-color: var(--false-btn); color: white; flex: 1; }
+        .btn-start { background-color: var(--accent-color); color: white; min-width: 250px; margin: 0 auto; display: block; }
+        
+        button:hover { filter: brightness(0.9); transform: translateY(-2px); }
+        button:active { transform: translateY(0); }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        #feedback {
+            margin-top: 25px;
+            padding: 20px;
+            display: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <header>
+        <h1>Território e Redes de Poder</h1>
+        <h2>Computação Aplicada: (EF09COMESQ01)</h2>
+    </header>
+
+    <div id="intro-screen" class="screen active">
+        <div class="info-box">
+            <p><strong>Maria Eduarda</strong> é estudante em Mesquita e mora na <strong>Vila Emil</strong>. Ela percebeu que, no mundo digital e na política, algumas pessoas têm mais voz que outras.</p>
+            <p>Em sua pesquisa, ela conheceu a história de <strong>Dicró</strong>, um grande sambista que nasceu aqui em Mesquita e cresceu no bairro da <strong>Jacutinga</strong>. Dicró era filho de uma Ialorixá (mãe de santo) e usava sua música para conectar as pessoas das comunidades.</p>
+            <p>Ajude Maria Eduarda a usar mapas de <strong>Grafos</strong> e <strong>Árvores</strong> para entender quem manda, quem se ajuda e como a nossa cultura resiste.</p>
+            <p><em>Regra: Se você errar, analise o texto novamente e corrija na hora!</em></p>
+        </div>
+        <button class="btn-start" onclick="startGame()">INICIAR JORNADA</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div id="progress-bar"><div id="progress-fill"></div></div>
+        <div id="mission-content"></div>
+        <div id="feedback"></div>
+    </div>
+
+    <footer>
+        Desenvolvido por Verônica Silveira - e-mail: dacostaveronica19@gmail.com
+    </footer>
+</div>
+
+<script>
+    const missions = [
+        {
+            support: "Na computação, usamos pontos para representar pessoas ou lugares. Esses pontos se chamam <span class='keyword'>Vértices</span>. As linhas que ligam esses pontos para mostrar uma amizade ou parceria se chamam <span class='keyword'>Arestas</span>. Dicró e o Terreiro onde ele cresceu na Jacutinga são pontos importantes da nossa rede cultural.",
+            prop: "No mapa de influência de Mesquita, o Terreiro da mãe de Dicró seria considerado um Vértice e não uma Aresta.",
+            correct: true,
+            explanation: "Exatamente! O lugar (Terreiro) é o ponto de origem, por isso é um Vértice."
+        },
+        {
+            support: "Dicró fez um grupo famoso com Bezerra da Silva e Moreira da Silva. Eles eram artistas que se ajudavam para vencer as dificuldades da carreira. Quando dois pontos no mapa estão ligados por uma linha, dizemos que existe uma <span class='keyword'>Aresta de Conexão</span> entre eles.",
+            prop: "A parceria musical entre Dicró e outros sambistas cria 'Arestas' que fortalecem a rede de cultura da Baixada.",
+            correct: true,
+            explanation: "Correto! As parcerias são as linhas (arestas) que unem os artistas."
+        },
+        {
+            support: "Existem mapas chamados <span class='keyword'>Árvores</span>. Eles mostram quem manda: tem sempre uma 'raiz' no topo e os outros cargos vão descendo. A Prefeitura de Mesquita funciona assim, com o Prefeito no topo decidindo as regras oficiais.",
+            prop: "A estrutura de comando da Prefeitura é melhor representada por uma Árvore do que por uma rede onde todos mandam igual.",
+            correct: true,
+            explanation: "Correto! Em governos, o poder geralmente desce de um ponto principal para os outros."
+        },
+        {
+            support: "O <span class='keyword'>Grau de um Vértice</span> é o número de ligações que ele tem. Dicró falava com muita gente, desde moradores da Jacutinga até grandes escolas de samba. Por ter muitas conexões, ele tinha um 'Grau Elevado' no mapa social.",
+            prop: "Se um líder de um movimento negro em Mesquita conhece quase todo mundo no bairro, dizemos que o ponto dele tem um Grau Baixo.",
+            correct: false,
+            explanation: "Não. 'Grau' conta as ligações. Se ele conhece muita gente, o Grau é Alto, mostrando que ele é influente."
+        },
+        {
+            support: "O <span class='keyword'>Racismo Institucional</span> acontece quando órgãos públicos deixam de atender certas comunidades. No mapa de Grafos, isso aparece como uma falha: não existe a linha (aresta) ligando o bairro ao serviço que ele precisa.",
+            prop: "Um bairro que não consegue acessar nenhum serviço público pode ser chamado de 'Nó Isolado' no grafo da cidade.",
+            correct: true,
+            explanation: "Isso mesmo. O isolamento mostra onde a cidadania está sendo negada."
+        },
+        {
+            support: "Um <span class='keyword'>Cluster</span> é um grupo de pontos que estão muito unidos entre si. Movimentos indígenas e negros em Mesquita formam clusters para trocar informações rápidas e se protegerem contra injustiças de forma coletiva.",
+            prop: "Quando coletivos de arte negra se unem em um 'Cluster', a rede de proteção deles fica mais fraca e desorganizada.",
+            correct: false,
+            explanation: "Pelo contrário! O Cluster (agrupamento) torna a união muito mais forte e difícil de quebrar."
+        },
+        {
+            support: "Antigamente, Mesquita fazia parte de Nova Iguaçu. Em 1999, o povo lutou pela <span class='keyword'>Emancipação</span>. Isso significa que Mesquita criou seu próprio ponto de comando (sua própria raiz) para cuidar dos seus problemas de forma independente.",
+            prop: "A emancipação de Mesquita pode ser vista como o nascimento de um novo 'Nó de Comando' autônomo no mapa da Baixada.",
+            correct: true,
+            explanation: "Correto! Mesquita deixou de ser um 'galho' para ter sua própria gestão."
+        },
+        {
+            support: "O <span class='keyword'>Caminho Mínimo</span> é a rota mais fácil para chegar a um objetivo. O preconceito funciona como um buraco ou obstáculo no caminho de um jovem negro, fazendo com que ele precise de muito mais esforço para acessar as mesmas oportunidades.",
+            prop: "Dificuldades de transporte e preconceito tornam as conexões (arestas) sociais mais 'pesadas' e difíceis de percorrer.",
+            correct: true,
+            explanation: "Correto! Barreiras sociais agem como pesos que atrapalham o movimento na rede."
+        },
+        {
+            support: "Em uma Árvore, uma <span class='keyword'>Folha</span> é um ponto final, que não tem mais ramificações. Dicró faleceu em 2012 e foi sepultado em Mesquita, mas suas músicas ainda inspiram novos jovens hoje, criando novas ligações.",
+            prop: "Como Dicró já faleceu, podemos dizer que a influência dele no grafo cultural de Mesquita parou de crescer e desapareceu.",
+            correct: false,
+            explanation: "Errado. O legado de um artista cria novas conexões (arestas) com as novas gerações, mantendo o grafo vivo."
+        },
+        {
+            support: "Estudar Grafos ajuda Maria Eduarda a <span class='keyword'>Visualizar</span> onde o poder está concentrado e onde as ligações entre as pessoas estão quebradas. Assim, ela pode planejar como unir os bairros para cobrar melhorias.",
+            prop: "O objetivo de aprender sobre redes e grafos é apenas fazer desenhos bonitos, sem utilidade para entender a vida real.",
+            correct: false,
+            explanation: "Incorreto. Usamos essa lógica para entender as hierarquias e fortalecer a união da nossa comunidade."
+        }
+    ];
+
+    let currentMission = 0;
+
+    function startGame() {
+        document.getElementById('intro-screen').classList.remove('active');
+        document.getElementById('game-screen').classList.add('active');
+        document.getElementById('progress-bar').style.display = 'block';
+        loadMission();
+    }
+
+    function loadMission() {
+        const content = document.getElementById('mission-content');
+        const feedback = document.getElementById('feedback');
+        const progressFill = document.getElementById('progress-fill');
+
+        if (currentMission >= missions.length) {
+            content.innerHTML = `
+                <div class="info-box" style="text-align:center; background: #dcfce7; border: 2px solid #22c55e;">
+                    <h3>Missões Concluídas com Sucesso!</h3>
+                    <p>Maria Eduarda agora sabe que a lógica dos Grafos e Árvores serve para mapear a força do nosso povo. Ela entendeu que o legado de Dicró e a união da Jacutinga, Vila Emil e outros bairros formam uma rede de poder contra o racismo.</p>
+                    <p><strong>Habilidade (EF09COMESQ01) Dominada.</strong></p>
+                </div>`;
+            progressFill.style.width = "100%";
+            feedback.style.display = 'none';
+            return;
+        }
+
+        const m = missions[currentMission];
+        progressFill.style.width = `${(currentMission / missions.length) * 100}%`;
+        
+        content.innerHTML = `
+            <p style="font-size:0.8rem; color:#64748b; font-weight:bold; letter-spacing:1px;">ETAPA DE ANÁLISE: ${currentMission + 1} / 10</p>
+            <div class="support-text"><strong>Explicação Didática:</strong><br>${m.support}</div>
+            <div class="proposition"><strong>Análise de Maria Eduarda:</strong><br>"${m.prop}"</div>
+            <div class="btn-group">
+                <button id="btn-t" class="btn-true" onclick="checkAnswer(true)">É Verdadeiro</button>
+                <button id="btn-f" class="btn-false" onclick="checkAnswer(false)">É Falso</button>
+            </div>
+        `;
+        feedback.style.display = 'none';
+    }
+
+    window.checkAnswer = function(answer) {
+        const mission = missions[currentMission];
+        const feedback = document.getElementById('feedback');
+        feedback.style.display = 'block';
+        
+        if (answer === mission.correct) {
+            feedback.style.backgroundColor = "var(--success-bg)";
+            feedback.style.color = "#166534";
+            feedback.innerHTML = `<span>✓ Resposta Correta: ${mission.explanation}</span>`;
+            
+            document.getElementById('btn-t').disabled = true;
+            document.getElementById('btn-f').disabled = true;
+
+            setTimeout(() => {
+                currentMission++;
+                loadMission();
+            }, 3000);
+        } else {
+            feedback.style.backgroundColor = "var(--error-bg)";
+            feedback.style.color = "#991b1b";
+            feedback.innerHTML = `<span>✗ Há um erro na sua lógica.<br>Releia a 'Explicação Didática' acima e tente novamente.</span>`;
+        }
+    };
+</script>
+
+</body>
+</html>
